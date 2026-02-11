@@ -1,16 +1,4 @@
-const vshader = `
-
-`
-const fshader = `
-
-`
-
-
-
-
-
-
-
+//Enter your code here
 const scene = new THREE.Scene();
 const camera = new THREE.OrthographicCamera( -1, 1, 1, -1, 0.1, 10 );
 
@@ -19,18 +7,22 @@ renderer.setSize( window.innerWidth, window.innerHeight );
 document.body.appendChild( renderer.domElement );
 
 const geometry = new THREE.PlaneGeometry( 2, 2 );
-const material = new THREE.ShaderMaterial( {
-} );
+
+const material = new THREE.ShaderMaterial({});
 
 const plane = new THREE.Mesh( geometry, material );
+
 scene.add( plane );
 
 camera.position.z = 1;
 
-onWindowResize();
-window.addEventListener( 'resize', onWindowResize, false );
+animate()
 
-animate();
+//End of your code
+function animate() {
+  requestAnimationFrame( animate );
+  renderer.render( scene, camera );
+}
 
 function onWindowResize( event ) {
   const aspectRatio = window.innerWidth/window.innerHeight;
@@ -50,7 +42,3 @@ function onWindowResize( event ) {
   renderer.setSize( window.innerWidth, window.innerHeight );
 }
 
-function animate() {
-  requestAnimationFrame( animate );
-  renderer.render( scene, camera );
-}
